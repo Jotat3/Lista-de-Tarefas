@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Lista de Tarefas | Flask</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h1>📋 Lista de Tarefas</h1>
+
+    <form action="/add" method="post">
+        <input type="text" name="task" placeholder="Digite uma tarefa..." required>
+        <button type="submit">Adicionar</button>
+    </form>
+
+    <h2>⏳ Pendentes</h2>
+    <ul>
+        {% for task in pending %}
+        <li>
+            {{ task.text }}
+            <span>
+                <a href="/done/{{ task.id }}">✅</a>
+                <a href="/delete/{{ task.id }}">❌</a>
+            </span>
+        </li>
+        {% else %}
+        <li class="empty">Nenhuma tarefa pendente</li>
+        {% endfor %}
+    </ul>
+
+    <h2>✔️ Concluídas</h2>
+    <ul class="done">
+        {% for task in done %}
+        <li>
+            {{ task.text }}
+            <span>
+                <a href="/done/{{ task.id }}">↩️</a>
+                <a href="/delete/{{ task.id }}">❌</a>
+            </span>
+        </li>
+        {% else %}
+        <li class="empty">Nenhuma tarefa concluída</li>
+        {% endfor %}
+    </ul>
+</div>
+
+</body>
+</html>
+
